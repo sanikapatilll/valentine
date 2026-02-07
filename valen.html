@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ff5f9e, #ff2e63);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.18);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff1e56;
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    color: #ff1e56;
+    position: absolute;
+}
+
+/* Envelope */
+.envelope {
+    display: none;
+    font-size: 80px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.open-text {
+    display: none;
+    margin-top: 10px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.letter {
+    display: none;
+    margin-top: 15px;
+    background: rgba(255,255,255,0.25);
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 1rem;
+    line-height: 1.5;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="gazab-ka-hai-din.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Isha, will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 💔</button>
+
+    <!-- Envelope -->
+    <div class="envelope" id="envelope" onclick="openLetter()">💌</div>
+    <div class="open-text" id="openText">Tap the envelope to open my heart 💖</div>
+
+    <!-- Letter -->
+    <div class="letter" id="loveLetter"></div>
+</div>
+
+<script>
+const letterText = `
+Isha 💖,
+
+i love more and more everyday.
+mala mahitie me khup bhandan karte tula trass dete,
+khup chuki kelet je mala realise nahi zhale.
+im sorry for all of it.
+Even when we don’t meet often, my heart somehow always feels close to yours. Your love gives me comfort and i dont want you to leave even when i tell you too
+
+please majhi valentine baan.Aata tar tu ha pan bolis abhi toh tu faas gayi hai baby hehe 
+mala nahi rahaicha single baba tu pahije mala 😭💘
+stay by my side forever ❤️
+`;
+
+let index = 0;
+
+function yesClicked() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("envelope").style.display = "block";
+    document.getElementById("openText").style.display = "block";
+    heartsBurst();
+}
+
+function openLetter() {
+    document.getElementById("envelope").innerHTML = "💖";
+    document.getElementById("openText").style.display = "none";
+    document.getElementById("loveLetter").style.display = "block";
+    typeLetter();
+    heartsBurst();
+}
+
+function typeLetter() {
+    const letter = document.getElementById("loveLetter");
+    if (index < letterText.length) {
+        letter.innerHTML += letterText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 40);
+    }
+}
+
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+function heartsBurst() {
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
